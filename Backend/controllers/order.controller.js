@@ -19,6 +19,9 @@ exports.checkout = async(req,res)=>{
         res.json("Cart Empty")
     }
 
+    console.log("cart : ",cart);
+    
+
     const items = await Item.findAll();
     const combos = await Combo.findAll();
 

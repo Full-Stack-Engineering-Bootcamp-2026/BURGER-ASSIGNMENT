@@ -6,7 +6,7 @@ function Footer() {
 
     <div className='grid grid-cols-3 gap-6'>
       <div>
-        <h2 className='text-white font-bold mb-2'>Jugadu Burger</h2>
+        <h2 className='text-white font-bold mb-2'>Big Brain Burger</h2>
         <p>
           Serving delicous meal with the best combos at lowest prices.
         </p>
@@ -29,7 +29,7 @@ function Footer() {
 
     </div>
     <div className='text-center mt-8 text-sm border-t border-gray-700 pt-4 '>
-      © 2026 Jugadu Burger. All rights reserved.
+      © 2026 Big Brain Burger. All rights reserved.
 
     </div>
 

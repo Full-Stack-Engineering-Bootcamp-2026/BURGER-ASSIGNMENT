@@ -65,7 +65,7 @@ function Cart() {
 
 
   return (
-    <div className='p-6 text-white'>
+    <div className='p-6 text-white w-3xl' >
 
         <h1 className='text-2xl font-bold mb-4'>Your Cart</h1>
 
@@ -104,6 +104,14 @@ function Cart() {
 
                     </div>
 
+
+
+
+
+
+
+
+
                 </div>
             ))
         }
@@ -113,23 +121,32 @@ function Cart() {
                 <div className='mt-4'>
                     <p className='text-lg font-bold '>Total : ₹{total}</p>
 
-                    <div className='mt-4 flex flex-col gap-2'>
+                    <div className='mt-4 flex flex-col items-center  gap-2'>
 
-                       
-                            <input  type='text'
-                            className='p-2 bg-[#2a2a2a] rounded ' placeholder='Enter name' value={name}
+                                <h2 className='ext-lg font-bold text-yellow-500  '>Enter Details : </h2>
+
+                            <div>
+
+                                <label htmlFor="" className='mr-4'>Name : </label>
+                            
+                            <input  type='text' 
+                            className='p-2 bg-[#2a2a2a] rounded w-64 ' placeholder='Enter name' value={name}
                             onChange={(e)=>setName(e.target.value)}
-                        />
+                            />
+                            </div>
                        
 
                         
 
-                         <input type='email'
-                            className='p-2 bg-[#2a2a2a] rounded ' placeholder='Enter email' value={email}
+                         <div>
+                               <label htmlFor="" className='mr-5'>Email : </label>
+                            <input type='email' 
+                            className='p-2 bg-[#2a2a2a] rounded  w-64' placeholder='Enter email' value={email}
                             onChange={(e)=>setEmail(e.target.value)}
                         />
+                         </div>
 
-                        <button className='mt-2 bg-yellow-500 text-black py-2 rounded hover:bg-yellow-600 ' onClick={handleCheckout}>Checkout</button>
+                        <button className='mt-2 bg-yellow-500 text-black py-2 rounded w-40 hover:bg-yellow-600 ' onClick={handleCheckout}>Checkout</button>
 
                     </div>
 
@@ -139,7 +156,12 @@ function Cart() {
 
         {
             bill && (
-                <div className='mt-6 bg-[#1c1c1c] p-4 rounded'>
+                <div className='mt-6 bg-[#1c1c1c] p-4 w-xl rounded'   >
+
+                    <h1 className='text-2xl text-yellow-500 font-bold '>Your Bill</h1>
+
+                    <span className=''>Name : {bill.name}</span>
+
                     <h2 className='text-lg font-semibold mb-2'>
                         Order summary
                     </h2>
@@ -152,11 +174,32 @@ function Cart() {
                     </p>
 
                      <p className='text-gray-400 font-bold'>
-                        You saved: ₹ {bill.actualTotal- bill.optimizedTotal}
+                        Discount: ₹ {bill.actualTotal- bill.optimizedTotal}
                     </p>
 
 
-                    <div className='mt-3'>
+                    <div className='flex gap-24'>
+
+                        <div className='mt-3'>
+                        <h3 className='font-semibold'>Your Items : </h3>
+
+                        {
+                            bill.appliedCombos?.length >0 ? (
+                                bill.items.map((c,i)=>(
+                                    <p key={i} className='text-sm text-gray-300' >
+                                        {c.name} × {c.qty}
+                                    </p>
+                                ))
+                            ) :
+                            (
+                                <p className='text-sm text-gray-500'> No Items </p>
+                            )
+                        }
+
+                    </div>
+
+
+                        <div className='mt-3'>
                         <h3 className='font-semibold'>Applied Combos: </h3>
 
                         {
@@ -174,8 +217,11 @@ function Cart() {
 
                     </div>
 
+                      
+                    </div>
+
                     <button onClick={handleSubmitClick}
-        className='mt-4 w-20 flex items-center justify-center gap-2 border border-yellow-500 py-1 cursor-pointer rounded hover:bg-yellow-500 hover:text-black transition'
+        className='mt-4 w-20 flex items-center justify-center gap-2 border border-yellow-500 py-1 cursor-pointer rounded bg-yellow-500 font-bold hover:scale-105 hover:text-white transition'
         
       >Pay Here!</button>
 

@@ -7,6 +7,10 @@ function applyCombo(cart,items,combos){
         map[c.productId] = (map[c.productId] || 0) + c.qty;
 
     }
+    console.log("combos: "+combos);
+    console.log("items : "+items);
+    
+    
 
     let actualTotal =0;
 
@@ -60,37 +64,37 @@ function applyCombo(cart,items,combos){
                 }
             
                 if(map[id] < possible){
-                    possible = map[id];
+                    possible = map[id];          //jiska qty kam hai asper combo we can make.
                 }      
 
 
         }
 
-        if(possible>0){
+            if(possible>0){
 
-            for(let j=0;j<ids.length;j++){
-                map[ids[j]] -= possible; 
+                for(let j=0;j<ids.length;j++){
+                    map[ids[j]] -= possible;             // combo bangaye hai usko map se noikalo ->qty kam karo
+                }
+
+                let normal =0;           /// combo ki acutal price calculate karange
+
+                for(let j=0;j<ids.length;j++){
+                    const item = items.find( it => Number(it.id) === Number(ids[j]));    
+                    normal += item.price
+                }
+
+                const discount  = (normal -combo.price) * possible;              
+
+                optimizedTotal = optimizedTotal-discount;
+
+                
+
+                appliedCombos.push({
+                    name: combo.name,
+                    count :possible
+                });
+
             }
-
-            let normal =0;
-
-            for(let j=0;j<ids.length;j++){
-                 const item = items.find( it => Number(it.id) === Number(ids[j]));
-                 normal += item.price
-            }
-
-            const discount  = (normal -combo.price) * possible;
-
-            optimizedTotal = optimizedTotal-discount;
-
-            
-
-            appliedCombos.push({
-                name: combo.name,
-                count :possible
-            });
-
-        }
 
        
 

@@ -14,7 +14,7 @@ function Navbar() {
       
       <div className='flex items-center gap-2 text-xl font-bold ' onClick={handleClickHome}>
           <img src={burger} alt="Company Logo" className='mr-2' width="30" height="30" />
-      <h1>Jugadu Burger</h1>
+      <h1>Big Brain Burger</h1>
       </div>
       
       <div className='flex gap-6 text-sm'>

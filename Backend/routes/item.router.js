@@ -16,6 +16,8 @@ router.get('/order/order-history',orderController.getOrderHistory)
 
 router.get("/combos",orderController.getCombos)
 
+router.get("/item/name",itemController.getFilterByName)
+
 
 
 
